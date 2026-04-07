@@ -1,0 +1,18 @@
+/usr/sbin/mysqld, Version: 8.0.36-0ubuntu0.22.04.1 ((Ubuntu)). started with:
+Tcp port: 3306  Unix socket: /var/run/mysqld/mysqld.sock
+Time                 Id Command    Argument
+# Time: 2026-04-06T21:14:02.123456Z
+# User@Host: acme[acme] @ localhost []  Id:   142
+# Query_time: 4.512345  Lock_time: 0.000123 Rows_sent: 100  Rows_examined: 240118
+SET timestamp=1775500442;
+SELECT * FROM invoices WHERE paid_at IS NULL AND due_on < '2026-04-06' ORDER BY due_on;
+# Time: 2026-04-06T21:19:44.884210Z
+# User@Host: acme[acme] @ localhost []  Id:   142
+# Query_time: 3.998001  Lock_time: 0.000090 Rows_sent: 100  Rows_examined: 238904
+SET timestamp=1775500784;
+SELECT * FROM invoices WHERE paid_at IS NULL AND due_on < '2026-04-05' ORDER BY due_on;
+# Time: 2026-04-06T23:02:11.004411Z
+# User@Host: acme[acme] @ localhost []  Id:   187
+# Query_time: 11.204882  Lock_time: 0.000210 Rows_sent: 4210  Rows_examined: 1904221
+SET timestamp=1775506931;
+SELECT c.name, COUNT(i.id) FROM customers c JOIN invoices i ON i.customer_id = c.id GROUP BY c.id;
